@@ -1,6 +1,12 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 14 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 15 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 15
+- Plantage corrigé : le mod dessinait parfois juste après le bord droit
+  de l'écran, et le jeu se fermait.
+- Si le mod se trompe en dessinant, l'image est sautée et le jeu
+  continue. L'erreur est notée dans coop_mission.log (« MISTAKE »).
 
 NOUVEAU DANS LA VERSION 14
 - Voitures chez l'invité : elles ne disparaissent plus sous ses yeux.
