@@ -1,14 +1,21 @@
-# Menyoo coop
+# Menyoo by Atlas
 
-Version **non officielle** de Menyoo pour jouer l'histoire à deux.
-Basée sur [trustbendover/menyoo-dx12](https://github.com/trustbendover/menyoo-dx12) v4.4.3, licence MIT.
+Version **non officielle** de Menyoo pour jouer l'histoire à plusieurs.
+Basée sur [trustbendover/menyoo-dx12](https://github.com/trustbendover/menyoo-dx12) v4.4.3 de joeplenty, licence MIT.
+Police du titre : Playball, licence SIL Open Font.
 
-## Installer ou mettre à jour
+Ce dépôt ne contient **ni le jeu, ni le lanceur**, ni aucun fichier du jeu.
 
-1. Télécharge `Mise a jour.cmd` et mets-le dans le dossier du lanceur, à côté de `menyooStuff`.
+## Nouveau PC
+
+1. Télécharge `Installer Menyoo by Atlas.cmd`.
 2. Ferme le jeu et le lanceur.
-3. Double-clique sur `Mise a jour.cmd`.
+3. Double-clique dessus et suis les questions.
 
-Fais pareil sur les deux PC : il faut la même version des deux côtés.
+## Mettre à jour
 
+1. Ferme le jeu et le lanceur.
+2. Double-clique sur `Mise a jour.cmd`, dans le dossier du lanceur.
+
+Tout le monde doit avoir la même version.
 Les détails sont dans `LISEZ-MOI.txt`.

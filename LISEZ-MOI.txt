@@ -1,6 +1,13 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 6c (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 7 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 7
+- Jouer l'histoire de l'hôte : l'invité reçoit sa sauvegarde.
+  Il retrouve la sienne quand il quitte la session (voir plus bas).
+- Menu violet, façon Vice City. Titre dans une police élégante.
+  Pour changer : Paramètres, Thèmes. « Menyoo Classic Cyan » y est toujours.
+- Un installateur complet pour un nouveau PC.
 
 NOUVEAU DANS LA VERSION 6c
 - Titre du menu : « Menyoo by Atlas ».
@@ -20,6 +27,21 @@ NOUVEAU DANS LA VERSION 6
 - À terre : 2 minutes au lieu de 30 secondes.
 - Vrai ralenti : quand l'un l'active, le temps ralentit pour les deux.
 - Une coupure d'une fraction de seconde ne te relève plus tout seul.
+
+JOUER L'HISTOIRE DE L'HÔTE
+1. L'hôte sauvegarde sa partie, puis héberge « Histoire Coop ».
+2. L'invité rejoint. Il reçoit la sauvegarde la plus récente de l'hôte.
+   Une ligne en bas de l'écran donne son nom.
+3. L'invité ouvre le menu Pause et charge cette sauvegarde.
+   Le mod ne peut pas la charger à sa place.
+   S'il ne la voit pas : menu Menyoo, En ligne, options de session,
+   « La trouver au prochain lancement ». Puis il relance le jeu.
+4. En partant, l'invité retrouve ses sauvegardes. Il recharge la sienne
+   depuis le menu Pause. Si le jeu plante, elles reviennent au
+   lancement suivant.
+Ce qui est fait à deux est gardé par l'hôte, pas par l'invité.
+Une copie de sécurité reste dans menyooStuff\coop_saves\archive.
+Pour ne pas s'en servir : « Sync. sauvegarde hôte à la connexion ».
 
 LES NOUVEAUTÉS
 
@@ -60,14 +82,18 @@ LES NOUVEAUTÉS
    Il est partagé si vous êtes à moins de 150 mètres, ou dans la même
    mission. La roue des armes ne ralentit toujours pas le temps.
 
-INSTALLATION ET MISE À JOUR (sur les DEUX PC)
+INSTALLER SUR UN NOUVEAU PC
+Il faut déjà avoir le jeu et le lanceur. Ils ne sont pas fournis ici.
+Double-clique sur « Installer Menyoo by Atlas.cmd » et suis les questions.
+
+MISE À JOUR (sur tous les PC)
 1. Mets « Mise a jour.cmd » dans le dossier du lanceur
    (VODKA : Bureau\vodk), à côté du dossier menyooStuff.
 2. Ferme le jeu et le lanceur.
 3. Double-clique dessus. Il télécharge la dernière version,
    la vérifie et l'installe.
 Il ne touche pas au dossier menyooStuff.
-Les deux PC doivent avoir EXACTEMENT la même version.
+Tous les PC doivent avoir EXACTEMENT la même version.
 
 JOUER
 1. L'hôte : menu Menyoo, « Héberger Histoire Coop ».

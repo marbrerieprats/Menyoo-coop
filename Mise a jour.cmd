@@ -1,14 +1,15 @@
 <# :
 @echo off
-title Mise a jour - coop GTA
+title Mise a jour - Menyoo by Atlas
 set "MAJ_FICHIER=%~f0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create([IO.File]::ReadAllText($env:MAJ_FICHIER, [Text.Encoding]::UTF8)))"
 echo.
 pause
 exit /b
 #>
-# Met a jour la version coop de Menyoo (dxgi.dll) dans le dossier du lanceur.
-# Il ne touche a aucun autre fichier. Il garde toujours la version d'avant.
+# Met à jour Menyoo by Atlas (dxgi.dll) dans le dossier du lanceur.
+# Il ne touche à aucun autre fichier. Il garde toujours la version d'avant.
+$installer = $false
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -22,7 +23,103 @@ if ($env:MAJ_ESSAI -match '^http://127\.0\.0\.1:\d+$') { $adresse = $env:MAJ_ESS
 function Dire($texte, $couleur = 'Gray') { Write-Host "  $texte" -ForegroundColor $couleur }
 function Empreinte($fichier) { (Get-FileHash -LiteralPath $fichier -Algorithm SHA256).Hash.ToLower() }
 
+# Un appel Internet qui rend du texte UTF-8, sans vieille copie.
+function Lire-Page($chemin) {
+    $page = Invoke-WebRequest -UseBasicParsing -TimeoutSec 20 -Uri "$adresse/$($chemin)?t=$([DateTime]::UtcNow.Ticks)"
+    $octets = if ($page.Content -is [byte[]]) { $page.Content } else { $page.RawContentStream.ToArray() }
+    [Text.Encoding]::UTF8.GetString($octets).TrimStart([char]0xFEFF)
+}
+
+# Télécharge un fichier et vérifie qu'il est exactement le bon.
+function Recevoir($chemin, $sha, $vers) {
+    try {
+        Invoke-WebRequest -UseBasicParsing -TimeoutSec 300 -Uri "$adresse/$($chemin -replace ' ', '%20')" -OutFile $vers
+    } catch {
+        throw "Le téléchargement a échoué. Rien n'a été changé. Recommence dans quelques minutes."
+    }
+    if ((Empreinte $vers) -ne $sha) {
+        throw "Le fichier reçu n'est pas le bon. Rien n'a été changé. Recommence dans quelques minutes."
+    }
+}
+
+$lanceurs = 'vodka.exe', 'vodka-continued.exe', 'larp-launcher.exe', 'larp.exe'
+function Est-Lanceur($d) {
+    if (-not $d) { return $false }
+    foreach ($l in $lanceurs) { if ([IO.File]::Exists([IO.Path]::Combine($d, $l))) { return $true } }
+    return $false
+}
+
+# Installation : le dossier où se trouve le lanceur du jeu.
+function Choisir-Dossier {
+    $ici = Split-Path -Parent $env:MAJ_FICHIER
+    $essais = @($ici, (Split-Path -Parent $ici))
+    foreach ($base in @([Environment]::GetFolderPath('Desktop'), $env:LOCALAPPDATA, 'C:\Games', 'C:\')) {
+        if (-not $base) { continue }
+        foreach ($n in 'vodk', 'VODKA', 'vodka-continued', 'larp-more-better', 'LMB') { $essais += [IO.Path]::Combine($base, $n) }
+    }
+    foreach ($d in $essais) {
+        if (Est-Lanceur $d) {
+            Dire "Lanceur trouvé : $d" 'Green'
+            $r = Read-Host "  Entrée pour installer ici, ou N pour choisir un autre dossier"
+            if ("$r".Trim() -ne 'N') { return $d }
+            break
+        }
+    }
+    while ($true) {
+        Dire "Choisis le dossier où se trouve le lanceur (vodka.exe ou larp-launcher.exe)." 'Yellow'
+        $choix = $null
+        try {
+            Add-Type -AssemblyName System.Windows.Forms
+            $f = New-Object System.Windows.Forms.FolderBrowserDialog
+            $f.Description = "Dossier où se trouve vodka.exe ou larp-launcher.exe"
+            if ($f.ShowDialog() -eq 'OK') { $choix = $f.SelectedPath }
+        } catch {
+            $choix = "$(Read-Host '  Colle le chemin du dossier')".Trim().Trim('"')
+        }
+        if (-not $choix) { throw "Installation arrêtée. Rien n'a été changé." }
+        if (Est-Lanceur $choix) { return $choix }
+        Dire "Pas de lanceur dans ce dossier : $choix" 'Red'
+    }
+}
+
+# Les fichiers de Menyoo : textes, listes, réglages de départ.
+function Installer-Fichiers($dossier, $infos) {
+    $stuff = Join-Path $dossier 'menyooStuff'
+    $neuf = -not (Test-Path -LiteralPath $stuff)
+    $zip = Join-Path $dossier 'menyoo-pack.tmp'
+    $tri = Join-Path $dossier 'menyoo-pack-tmp'
+    try {
+        Recevoir $infos.pack.fichier $infos.pack.sha256 $zip
+        if (Test-Path -LiteralPath $tri) { Remove-Item -LiteralPath $tri -Recurse -Force }
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip, $tri)
+        foreach ($f in Get-ChildItem -LiteralPath $tri -Recurse -File) {
+            $cible = Join-Path $dossier $f.FullName.Substring($tri.Length).TrimStart('\', '/')
+            [void](New-Item -ItemType Directory -Force -Path (Split-Path -Parent $cible))
+            Copy-Item -LiteralPath $f.FullName -Destination $cible -Force
+        }
+        $outil = Join-Path $dossier 'menyoo-outil.tmp'
+        Recevoir $infos.outil.fichier $infos.outil.sha256 $outil
+        Move-Item -LiteralPath $outil -Destination (Join-Path $dossier 'Mise a jour.cmd') -Force
+    } finally {
+        Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath $tri -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    # Des réglages existants ne sont jamais remplacés.
+    $ini = Join-Path $stuff 'menyooConfig.ini'
+    if (-not (Test-Path -LiteralPath $ini)) {
+        $nom = "$(Read-Host '  Ton nom dans le jeu (Entrée = Joueur)')" -replace '[^\p{L}\p{N} _-]', ''
+        $nom = $nom.Trim()
+        if ($nom.Length -gt 16) { $nom = $nom.Substring(0, 16).Trim() }
+        if (-not $nom) { $nom = 'Joueur' }
+        $texte = "[ui]`r`nlanguage = fr-FR`r`n`r`n[coop]`r`nplayer_name = $nom`r`nsave_sync = true`r`n"
+        [IO.File]::WriteAllText($ini, $texte, (New-Object Text.UTF8Encoding $false))
+    }
+    return $neuf
+}
+
 function Trouver-Dossier {
+    if ($installer) { return Choisir-Dossier }
     $ici = Split-Path -Parent $env:MAJ_FICHIER
     $essais = @($ici, (Split-Path -Parent $ici))
     $bureau = [Environment]::GetFolderPath('Desktop')
@@ -35,7 +132,7 @@ function Trouver-Dossier {
 
 function Attendre-Fermeture {
     while ($true) {
-        $ouverts = @(Get-Process -Name 'vodka', 'vodka-launcher', 'game_scarlett_master' -ErrorAction SilentlyContinue)
+        $ouverts = @(Get-Process -Name 'vodka', 'vodka-launcher', 'vodka-continued', 'vodka-native', 'larp', 'larp-launcher', 'game_scarlett_master' -ErrorAction SilentlyContinue)
         if ($ouverts.Count -eq 0) { return }
         Dire 'Le jeu ou le lanceur est ouvert. Ferme-le.' 'Yellow'
         [void](Read-Host '  Puis appuie sur Entrée')
@@ -48,7 +145,7 @@ function Remplacer($nouveau, $cible) {
 }
 
 Write-Host ''
-Write-Host '  MISE À JOUR - COOP GTA' -ForegroundColor Cyan
+Write-Host '  MISE À JOUR - MENYOO BY ATLAS' -ForegroundColor Magenta
 Write-Host ''
 
 $temporaire = $null
@@ -61,14 +158,8 @@ try {
     $dll = Join-Path $dossier 'dxgi.dll'
     $avant = Join-Path $dossier 'dxgi-avant-maj.txt'
 
-    # Le numéro à la fin évite de recevoir une vieille copie.
-    try {
-        $page = Invoke-WebRequest -UseBasicParsing -TimeoutSec 20 -Uri "$adresse/version.json?t=$([DateTime]::UtcNow.Ticks)"
-        $texte = if ($page.Content -is [byte[]]) { [Text.Encoding]::UTF8.GetString($page.Content) } else { [Text.Encoding]::UTF8.GetString($page.RawContentStream.ToArray()) }
-        $infos = $texte.TrimStart([char]0xFEFF) | ConvertFrom-Json
-    } catch {
-        throw "Impossible de lire la dernière version. Vérifie Internet, puis recommence."
-    }
+    try { $infos = Lire-Page 'version.json' | ConvertFrom-Json }
+    catch { throw "Impossible de lire la dernière version. Vérifie Internet, puis recommence." }
     if ($infos.sha256 -notmatch '^[0-9a-f]{64}$' -or $infos.fichier -notmatch '^versions/[A-Za-z0-9._-]+\.dll$') {
         throw "La page de mise à jour est abîmée. Rien n'a été changé."
     }
@@ -84,6 +175,17 @@ try {
     Dire "Dernière version  : $($infos.version)"
     Write-Host ''
 
+    if ($installer) {
+        if ("$($infos.pack.sha256)$($infos.outil.sha256)" -notmatch '^[0-9a-f]{128}$') { throw "La page d'installation est abîmée. Rien n'a été changé." }
+        Attendre-Fermeture
+        Dire 'Fichiers de Menyoo...'
+        [void](Installer-Fichiers $dossier $infos)
+    }
+
+    if ($empreinte -eq $infos.sha256 -and $installer) {
+        Dire "C'est fait : version $($infos.version) déjà en place." 'Green'
+        return
+    }
     if ($empreinte -eq $infos.sha256) {
         Dire 'Tu as déjà la dernière version.' 'Green'
         if (Test-Path -LiteralPath $avant) {
@@ -102,14 +204,7 @@ try {
     Attendre-Fermeture
     Dire 'Téléchargement...'
     $temporaire = Join-Path $dossier 'dxgi-maj.tmp'
-    try {
-        Invoke-WebRequest -UseBasicParsing -TimeoutSec 300 -Uri "$adresse/$($infos.fichier)" -OutFile $temporaire
-    } catch {
-        throw "Le téléchargement a échoué. Rien n'a été changé. Recommence dans quelques minutes."
-    }
-    if ((Empreinte $temporaire) -ne $infos.sha256) {
-        throw "Le fichier reçu n'est pas le bon. Rien n'a été changé. Recommence dans quelques minutes."
-    }
+    Recevoir $infos.fichier $infos.sha256 $temporaire
     if (Test-Path -LiteralPath $dll) { Copy-Item -LiteralPath $dll -Destination $avant -Force }
     Remplacer $temporaire $dll
     if ((Empreinte $dll) -ne $infos.sha256) { throw "L'installation ne s'est pas bien passée. Recommence." }
@@ -117,7 +212,12 @@ try {
     Dire "C'est fait : version $($infos.version) installée." 'Green'
     foreach ($n in @($infos.nouveautes)) { if ($n) { Dire "- $n" } }
     Write-Host ''
-    Dire "Fais pareil sur l'autre PC : il faut la même version sur les deux." 'Yellow'
+    if ($installer) {
+        Dire "Lance le jeu, puis appuie sur F7 pour ouvrir le menu." 'Yellow'
+        Dire "Pour les prochaines versions : double-clique sur « Mise a jour.cmd », dans ce dossier." 'Yellow'
+    } else {
+        Dire "Fais pareil sur l'autre PC : il faut la même version partout." 'Yellow'
+    }
 } catch {
     Dire $_.Exception.Message 'Red'
 } finally {

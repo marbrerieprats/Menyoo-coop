@@ -1,11 +1,19 @@
 {
-  "version": "6c",
-  "fichier": "versions/dxgi-6c.dll",
-  "sha256": "0f7591f4f0edcc649f5be82075ceb56db13dbccdddcf9bae44629f69c5ce877e",
+  "version": "7",
+  "fichier": "versions/dxgi-7.dll",
+  "sha256": "d4e7f77a21b44eaadc491579a6f39ff30e7d2f187753b6cd3728fc99cdfba0d6",
   "nouveautes": [
-    "Titre du menu : « Menyoo by Atlas ».",
-    "Le numéro de version s'affiche dans Settings, page About."
+    "Partie de l'hôte : l'invité la reçoit vraiment, et retrouve la sienne en partant.",
+    "Menu violet, façon Vice City, et nouveau titre."
   ],
+  "pack": {
+    "fichier": "pack/menyooStuff-1.zip",
+    "sha256": "f47dbf5812319326ed6996402d805c6ac3545f7f0590f7b11eb08361cf44ab9a"
+  },
+  "outil": {
+    "fichier": "Mise a jour.cmd",
+    "sha256": "ffa19cad4d11d8e78c456bb0d5268ce64c4a451e45e63c839ad030f1c4942e41"
+  },
   "connues": {
     "2ce2b878aba831ac0466706656defce119cbe8099dad0c461a1fc566d4f06926": "4",
     "e1a53d608997d279c54eac9ebcdfb82e96ea0eb79d064d10ba9beca7e761ee47": "4b",
@@ -13,6 +21,7 @@
     "5612537ef6cf12064b97bba2cadc81e264354e58921c9fad646f5d12e3f9c7b7": "5b",
     "d94dfe7580380127e47f3198a3b795401020ca1a13f5d0276599bf4a2a24eebb": "6",
     "be1b4e61b6be2341563708c5ac1a04f3ef2e7d4add3cbad3d10431df7d2eaec5": "6b",
-    "0f7591f4f0edcc649f5be82075ceb56db13dbccdddcf9bae44629f69c5ce877e": "6c"
+    "0f7591f4f0edcc649f5be82075ceb56db13dbccdddcf9bae44629f69c5ce877e": "6c",
+    "d4e7f77a21b44eaadc491579a6f39ff30e7d2f187753b6cd3728fc99cdfba0d6": "7"
   }
 }
