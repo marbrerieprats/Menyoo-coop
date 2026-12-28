@@ -1,6 +1,20 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 13 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 14 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 14
+- Voitures chez l'invité : elles ne disparaissent plus sous ses yeux.
+  Une voiture qui sort du partage continue de rouler, et ne s'efface
+  que quand il ne la regarde plus, ou quand elle est très loin.
+- L'hôte partage plus de voitures, et plus loin : 56 jusqu'à 180 m en
+  LAN, 32 jusqu'à 140 m par Internet (avant : 16 jusqu'à 100 m).
+  Si le jeu rame, l'hôte met « veh_sync_cap = 24 » dans le fichier
+  menyooStuff\menyooConfig.ini, partie [coop].
+- Quand les personnages parlent chez ton ami et pas chez toi, le texte
+  s'affiche en bas de ton écran. Il n'y a pas la voix.
+- L'alerte de mission ne s'affiche plus quand vous finissez la mission
+  l'un après l'autre.
+Testé en simulation. Le vrai jeu doit encore le confirmer.
 
 NOUVEAU DANS LA VERSION 13
 - Plantage en mission à deux : le mod se servait d'un personnage que le
