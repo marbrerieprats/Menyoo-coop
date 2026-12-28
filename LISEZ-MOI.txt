@@ -1,0 +1,99 @@
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 6b (non officielle)
+
+Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 6b
+- Liste LAN : un clic sur la partie de ton ami la rejoint vraiment.
+  Le mod passe par le salon, comme avec le code.
+- La partie a un nom clair : « Histoire à deux ».
+- Si l'autre PC ne répond pas, un message le dit au bout de 12 secondes.
+- Le mode Histoire est rappelé à ton ami s'il ne l'a pas reçu.
+
+NOUVEAU DANS LA VERSION 6
+- Liste des joueurs : touche P au lieu de Z.
+- Noms, objectif et messages : petits, transparents, sans cadre.
+  Ils s'effacent encore plus au centre, là où tu vises.
+- À terre : 2 minutes au lieu de 30 secondes.
+- Vrai ralenti : quand l'un l'active, le temps ralentit pour les deux.
+- Une coupure d'une fraction de seconde ne te relève plus tout seul.
+
+LES NOUVEAUTÉS
+
+1. Se relever
+   Au lieu de mourir, tu tombes. Ton ami a 2 minutes pour venir.
+   Il reste 5 secondes à moins de 3 mètres de toi, à pied, sans courir.
+   Aucune touche à presser. Tu repars avec la moitié de ta vie.
+   Les ennemis te laissent tranquille pendant que tu es à terre.
+   En voiture, elle ralentit et tu te retrouves au sol à côté.
+   Pas de seconde chance dans l'eau, en bateau, en avion ou en hélico.
+   Ni si ton ami est à plus de 300 mètres, ou à terre lui aussi.
+
+2. Voir ce qui se passe
+   Le nom de ton ami passe en rouge avec le temps qu'il lui reste.
+   Une ligne en bas de l'écran dit où en est le sauvetage.
+
+3. Se soigner
+   Hors combat, restez côte à côte sans bouger : la vie remonte.
+
+4. Les ennemis partagés
+   L'hôte décide quel ennemi attaque qui, et chacun a sa part.
+   Les deux écrans montrent le même combat.
+
+5. Les ennemis repérés
+   L'ennemi que ton ami vise a une flèche rouge sur ton écran.
+
+6. Les mêmes portes
+   Une porte ouverte par l'un s'ouvre chez l'autre.
+   Une porte verrouillée par ta mission reste fermée.
+   Les garages et les portes coulissantes ne sont pas partagés.
+
+7. Une équipe, un seul sort
+   Si l'un meurt pour de bon, l'autre meurt aussi, 3 secondes après.
+   Vous repartez tous les deux du point de contrôle.
+   Sinon vos deux missions se décalent et les ennemis ne sont plus les mêmes.
+
+8. Le vrai ralenti
+   Il est partagé si vous êtes à moins de 150 mètres, ou dans la même
+   mission. La roue des armes ne ralentit toujours pas le temps.
+
+INSTALLATION ET MISE À JOUR (sur les DEUX PC)
+1. Mets « Mise a jour.cmd » dans le dossier du lanceur
+   (VODKA : Bureau\vodk), à côté du dossier menyooStuff.
+2. Ferme le jeu et le lanceur.
+3. Double-clique dessus. Il télécharge la dernière version,
+   la vérifie et l'installe.
+Il ne touche pas au dossier menyooStuff.
+Les deux PC doivent avoir EXACTEMENT la même version.
+
+JOUER
+1. L'hôte : menu Menyoo, « Héberger Histoire Coop ».
+   L'ami rejoint par la liste LAN ou avec le code du salon.
+2. Le message « Missions à deux » doit s'afficher sur les deux PC.
+3. Allez tous les deux au point de la mission. Chacun lance la sienne.
+4. Restez à moins de 300 mètres l'un de l'autre.
+
+COUPER UNE NOUVEAUTÉ
+Ouvre menyooStuff\menyooConfig.ini avec le Bloc-notes, jeu fermé.
+Dans la partie [coop], mets la ligne voulue à false.
+Si elle n'y est pas, ajoute-la. Fais pareil sur les deux PC.
+   revive = false            se relever
+   heal_together = false     se soigner
+   split_enemies = false     ennemis partagés entre vous
+   enemy_marks = false       flèches rouges
+   shared_doors = false      portes
+   fail_together = false     une équipe, un seul sort
+   shared_slowmo = false     vrai ralenti à deux
+   discreet_hud = false      retour aux grands cadres
+   revive_seconds = 120      temps à terre, en secondes (10 à 600)
+   player_list_key = P       touche de la liste (None = aucune)
+
+À SAVOIR
+- Vous devez être au même moment de l'histoire tous les deux.
+- La police n'est pas commune.
+- Testé sur une copie simulée du jeu, pas encore dans le vrai jeu.
+- Update-Menyoo.cmd et Install-Menyoo.cmd effacent cette version.
+
+SI ÇA NE VA PAS
+- Envoie le fichier menyooStuff\coop_mission.log des deux PC.
+- Pour revenir en arrière : lance « Mise a jour.cmd », tape R,
+  puis Entrée. Fais pareil sur l'autre PC.
