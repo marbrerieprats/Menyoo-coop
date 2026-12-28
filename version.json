@@ -1,11 +1,11 @@
 {
-  "version": "9",
-  "fichier": "versions/dxgi-9.dll",
-  "sha256": "079de2b998c664758cd47240b5c2a171ccb82c8ed1f998f2c2199f51df02d87d",
+  "version": "10",
+  "fichier": "versions/dxgi-10.dll",
+  "sha256": "b8c7d68a47691dd6ae45a959a65501db9c86eaeff5a9bae2fb5d8a702732ee7f",
   "nouveautes": [
-    "Ton ami ne clignote plus et ne sort plus par le toit en voiture.",
-    "Liaison directe entre les deux PC en LAN, mouvements plus fluides.",
-    "Menu en français d'office."
+    "La tenue de ton ami suit à tout moment.",
+    "À 3 ou 4 : le même ennemi vise le même joueur partout.",
+    "Le menu te prévient quand une nouvelle version sort."
   ],
   "pack": {
     "fichier": "pack/menyooStuff-1.zip",
@@ -31,6 +31,7 @@
     "0f7591f4f0edcc649f5be82075ceb56db13dbccdddcf9bae44629f69c5ce877e": "6c",
     "d4e7f77a21b44eaadc491579a6f39ff30e7d2f187753b6cd3728fc99cdfba0d6": "7",
     "d3b29e24ab2a1be106746301beb9bf98f3e940a8c74bad87b33fdc6d711604fc": "8",
-    "079de2b998c664758cd47240b5c2a171ccb82c8ed1f998f2c2199f51df02d87d": "9"
+    "079de2b998c664758cd47240b5c2a171ccb82c8ed1f998f2c2199f51df02d87d": "9",
+    "b8c7d68a47691dd6ae45a959a65501db9c86eaeff5a9bae2fb5d8a702732ee7f": "10"
   }
 }

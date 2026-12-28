@@ -1,6 +1,16 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 9 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 10 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 10
+- La tenue de ton ami suit à tout moment, même s'il se change pendant
+  ta cinématique, ou si le jeu rhabille son personnage tout seul.
+- À 3 ou 4 : le même ennemi vise le même joueur sur tous les écrans.
+  L'hôte met « Taille Groupe Histoire » sur « Escouade (4J) ».
+- Le numéro de version s'affiche sous le titre du menu.
+- Quand une nouvelle version sort, un message le dit au lancement.
+  La première ligne du menu ouvre alors « Mise a jour.cmd ».
+  Rien ne s'installe tout seul.
 
 NOUVEAU DANS LA VERSION 9
 - En voiture : ton ami garde sa place. Il ne clignote plus.
@@ -124,6 +134,9 @@ MISE À JOUR (sur tous les PC)
 3. Double-clique dessus. Il télécharge la dernière version,
    la vérifie et l'installe.
 Il ne touche pas au dossier menyooStuff.
+Depuis la version 10, le jeu te prévient au lancement et le menu ouvre
+cet outil. Pour ça, il lit version.json sur GitHub, une fois par
+lancement. Il n'envoie rien sur toi ni sur ta partie.
 Tous les PC doivent avoir EXACTEMENT la même version.
 
 JOUER
@@ -147,6 +160,7 @@ Si elle n'y est pas, ajoute-la. Fais pareil sur les deux PC.
    discreet_hud = false      retour aux grands cadres
    revive_seconds = 120      temps à terre, en secondes (10 à 600)
    player_list_key = P       touche de la liste (None = aucune)
+   update_check = false      ne plus chercher de nouvelle version
 
 À SAVOIR
 - Vous devez être au même moment de l'histoire tous les deux.

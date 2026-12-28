@@ -17,7 +17,9 @@ Ce dépôt ne contient **ni le jeu, ni le lanceur**, ni aucun fichier du jeu.
 1. Ferme le jeu et le lanceur.
 2. Double-clique sur `Mise a jour.cmd`, dans le dossier du lanceur.
 
-Tout le monde doit avoir la même version.
+Tout le monde doit avoir la même version. Elle s'affiche sous le titre du menu.
+
+Depuis la version 10, le jeu te prévient au lancement quand une nouvelle version existe. La première ligne du menu ouvre alors `Mise a jour.cmd`. Rien ne s'installe tout seul.
 
 L'outil propose aussi les photos des véhicules et des armes. Elles se téléchargent depuis [la page de l'auteur de Menyoo](https://github.com/joeplenty/menyoo-dx12/releases/tag/v3.3.3) (pack de NovoLokoLabs). Elles ne sont pas dans ce dépôt.
 
