@@ -1,11 +1,11 @@
 {
-  "version": "8",
-  "fichier": "versions/dxgi-8.dll",
-  "sha256": "d3b29e24ab2a1be106746301beb9bf98f3e940a8c74bad87b33fdc6d711604fc",
+  "version": "9",
+  "fichier": "versions/dxgi-9.dll",
+  "sha256": "079de2b998c664758cd47240b5c2a171ccb82c8ed1f998f2c2199f51df02d87d",
   "nouveautes": [
-    "Photos des véhicules et des armes dans le menu.",
-    "Si on ne te propose pas les photos : reprends « Installer Menyoo by Atlas.cmd » sur la page.",
-    "L'image du jeu se règle seulement dans le lanceur."
+    "Ton ami ne clignote plus et ne sort plus par le toit en voiture.",
+    "Liaison directe entre les deux PC en LAN, mouvements plus fluides.",
+    "Menu en français d'office."
   ],
   "pack": {
     "fichier": "pack/menyooStuff-1.zip",
@@ -30,6 +30,7 @@
     "be1b4e61b6be2341563708c5ac1a04f3ef2e7d4add3cbad3d10431df7d2eaec5": "6b",
     "0f7591f4f0edcc649f5be82075ceb56db13dbccdddcf9bae44629f69c5ce877e": "6c",
     "d4e7f77a21b44eaadc491579a6f39ff30e7d2f187753b6cd3728fc99cdfba0d6": "7",
-    "d3b29e24ab2a1be106746301beb9bf98f3e940a8c74bad87b33fdc6d711604fc": "8"
+    "d3b29e24ab2a1be106746301beb9bf98f3e940a8c74bad87b33fdc6d711604fc": "8",
+    "079de2b998c664758cd47240b5c2a171ccb82c8ed1f998f2c2199f51df02d87d": "9"
   }
 }

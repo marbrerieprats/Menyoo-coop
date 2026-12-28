@@ -1,6 +1,19 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 8 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 9 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 9
+- En voiture : ton ami garde sa place. Il ne clignote plus.
+  Quand il monte ou descend, il ne sort plus par le toit.
+- En LAN : les deux PC se parlent directement, sans passer par Internet.
+  Un message te dit « Liaison directe ». Sinon, autorise le jeu dans le
+  pare-feu Windows des deux PC.
+- Ses mouvements sont plus réguliers, surtout quand il se met en marche.
+- Voitures et passants partagés : deux fois plus de positions en LAN.
+- Menu en français d'office, même sans le dossier « languages ».
+  Pour changer : Paramètres, langue.
+- menyooStuff\coop_mission.log note la qualité de la liaison et les sauts
+  vus à l'écran (lignes « link »).
 
 NOUVEAU DANS LA VERSION 8
 - Photos des véhicules et des armes dans le menu (voir plus bas).
