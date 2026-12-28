@@ -1,6 +1,13 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 10 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 11 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 11
+- Partage de sauvegarde : il était coupé par erreur depuis la version 7.
+  Il marche maintenant. Voir « JOUER L'HISTOIRE DE L'HÔTE ».
+- Un coup de poing ne s'entend plus comme un coup de feu chez ton ami.
+- Le personnage de ton ami ne se met plus à couvert et ne fuit plus
+  tout seul.
 
 NOUVEAU DANS LA VERSION 10
 - La tenue de ton ami suit à tout moment, même s'il se change pendant
@@ -165,7 +172,8 @@ Si elle n'y est pas, ajoute-la. Fais pareil sur les deux PC.
 À SAVOIR
 - Vous devez être au même moment de l'histoire tous les deux.
 - La police n'est pas commune.
-- Testé sur une copie simulée du jeu, pas encore dans le vrai jeu.
+- Les corrections sont testées sur une copie simulée du jeu avant
+  d'être publiées. Le vrai jeu peut réserver des surprises.
 - Update-Menyoo.cmd et Install-Menyoo.cmd effacent cette version.
 
 SI ÇA NE VA PAS
