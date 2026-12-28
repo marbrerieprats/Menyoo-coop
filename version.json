@@ -1,8 +1,9 @@
 {
-  "version": "16",
-  "fichier": "versions/dxgi-16.dll",
-  "sha256": "41ab23e6e310f9548cb17e9c9d6a20256d1e35c44e4f050f9294e15cc786e4f7",
+  "version": "17",
+  "fichier": "versions/dxgi-17.dll",
+  "sha256": "a8da40d503223cf70e1094e173155d1f799519989b32469a9e2ce6894f7d67d5",
   "nouveautes": [
+    "Voiture du partenaire : toutes ses pièces et ses couleurs, plus seulement les 24 premières.",
     "En ligne > Heure et météo : change l'heure et la météo pour tout le monde.",
     "En ligne > Options pour tous : police, soins, munitions, invincibilité.",
     "Commandes > Bouger avec le menu ouvert.",
@@ -39,6 +40,7 @@
     "4de01aa6d291ecca4bb5f77d027bd77b1469177b1b9d180c3a96496732742e99": "13",
     "1bab798c19d4ec4da447c8f87a02fe23dc02ee38131e046838f41c224de756c6": "14",
     "b1e9a9bb4566e910482ac81dc202b0cb4d3d5b6ef0566c2f71ab7de0706c2f21": "15",
-    "41ab23e6e310f9548cb17e9c9d6a20256d1e35c44e4f050f9294e15cc786e4f7": "16"
+    "41ab23e6e310f9548cb17e9c9d6a20256d1e35c44e4f050f9294e15cc786e4f7": "16",
+    "a8da40d503223cf70e1094e173155d1f799519989b32469a9e2ce6894f7d67d5": "17"
   }
 }

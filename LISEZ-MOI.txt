@@ -1,6 +1,11 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 16 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 17 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 17
+- La voiture du partenaire a toutes ses pièces et ses couleurs. Avant,
+  le mod n'envoyait que les 24 premières pièces, sur 150 environ.
+Testé en simulation. Le vrai jeu doit encore le confirmer.
 
 NOUVEAU DANS LA VERSION 16
 - En ligne > Heure et météo : l'hôte ou un invité change l'heure et la
