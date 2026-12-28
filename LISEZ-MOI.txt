@@ -1,6 +1,24 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 15 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 16 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 16
+- En ligne > Heure et météo : l'hôte ou un invité change l'heure et la
+  météo, et ça change chez tout le monde. Rien ne change pendant une
+  mission : elle a son heure et sa météo à elle.
+- En ligne > Options pour tous : ne plus être recherchés, jamais
+  recherchés, soigner tout le monde, réparer les véhicules, munitions
+  infinies, joueurs invincibles, véhicules incassables. « Jamais
+  recherchés » est en pause pendant une mission. Tout s'arrête quand la
+  partie se termine.
+- L'invité prend tout de suite l'heure de l'hôte (avant, il la
+  rattrapait minute par minute).
+- Paramètres > Commandes > Bouger avec le menu ouvert : marcher,
+  conduire et regarder autour de soi sans fermer le menu. Les clics ne
+  font rien, le menu se pilote aux flèches ou à la molette.
+- Véhicule > Générateur : une vraie voiture de police.
+Tout le monde doit avoir la version 16 pour les options partagées.
+Testé en simulation. Le vrai jeu doit encore le confirmer.
 
 NOUVEAU DANS LA VERSION 15
 - Plantage corrigé : le mod dessinait parfois juste après le bord droit

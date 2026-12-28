@@ -1,10 +1,12 @@
 {
-  "version": "15",
-  "fichier": "versions/dxgi-15.dll",
-  "sha256": "b1e9a9bb4566e910482ac81dc202b0cb4d3d5b6ef0566c2f71ab7de0706c2f21",
+  "version": "16",
+  "fichier": "versions/dxgi-16.dll",
+  "sha256": "41ab23e6e310f9548cb17e9c9d6a20256d1e35c44e4f050f9294e15cc786e4f7",
   "nouveautes": [
-    "Plantage corrigé : un dessin hors de l'écran fermait le jeu.",
-    "Une erreur de dessin ne coûte plus qu'une image, pas la partie."
+    "En ligne > Heure et météo : change l'heure et la météo pour tout le monde.",
+    "En ligne > Options pour tous : police, soins, munitions, invincibilité.",
+    "Commandes > Bouger avec le menu ouvert.",
+    "Générateur : une vraie voiture de police."
   ],
   "pack": {
     "fichier": "pack/menyooStuff-1.zip",
@@ -36,6 +38,7 @@
     "58bea080e56122c4697d614ababf4531787b1a971933dce125f6ac39267f8cd0": "12",
     "4de01aa6d291ecca4bb5f77d027bd77b1469177b1b9d180c3a96496732742e99": "13",
     "1bab798c19d4ec4da447c8f87a02fe23dc02ee38131e046838f41c224de756c6": "14",
-    "b1e9a9bb4566e910482ac81dc202b0cb4d3d5b6ef0566c2f71ab7de0706c2f21": "15"
+    "b1e9a9bb4566e910482ac81dc202b0cb4d3d5b6ef0566c2f71ab7de0706c2f21": "15",
+    "41ab23e6e310f9548cb17e9c9d6a20256d1e35c44e4f050f9294e15cc786e4f7": "16"
   }
 }
