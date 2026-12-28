@@ -1,6 +1,15 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 12 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 13 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 13
+- Plantage en mission à deux : le mod se servait d'un personnage que le
+  jeu venait de supprimer. Il vérifie maintenant juste avant.
+  Testé en simulation. Le vrai jeu doit encore le confirmer.
+- L'alerte « ton ami a lancé sa mission » ne s'affiche que pour une
+  vraie mission, une fois toutes les 10 minutes au plus.
+- Charger une autre sauvegarde ne compte plus comme une mission.
+- Ton ami n'est plus « perdu de vue » pendant une image.
 
 NOUVEAU DANS LA VERSION 12
 - Rendu neuronal (DLSS 5) du lanceur : Menyoo cachait une réponse de
