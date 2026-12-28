@@ -1,6 +1,10 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 6b (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 6c (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 6c
+- Titre du menu : « Menyoo by Atlas ».
+- Le numéro de version s'affiche dans Settings, page About.
 
 NOUVEAU DANS LA VERSION 6b
 - Liste LAN : un clic sur la partie de ton ami la rejoint vraiment.

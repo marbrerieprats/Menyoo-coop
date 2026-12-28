@@ -1,11 +1,10 @@
 {
-  "version": "6b",
-  "fichier": "versions/dxgi-6b.dll",
-  "sha256": "be1b4e61b6be2341563708c5ac1a04f3ef2e7d4add3cbad3d10431df7d2eaec5",
+  "version": "6c",
+  "fichier": "versions/dxgi-6c.dll",
+  "sha256": "0f7591f4f0edcc649f5be82075ceb56db13dbccdddcf9bae44629f69c5ce877e",
   "nouveautes": [
-    "Liste LAN : un clic rejoint la partie.",
-    "Affichage discret, 2 minutes pour se relever, touche P.",
-    "Vrai ralenti partagé entre les deux PC."
+    "Titre du menu : « Menyoo by Atlas ».",
+    "Le numéro de version s'affiche dans Settings, page About."
   ],
   "connues": {
     "2ce2b878aba831ac0466706656defce119cbe8099dad0c461a1fc566d4f06926": "4",
@@ -13,6 +12,7 @@
     "9d65d8dab10c6964b59280c0dbd42e0a66fb03b79f0ec8d07f2e19442dec0543": "5",
     "5612537ef6cf12064b97bba2cadc81e264354e58921c9fad646f5d12e3f9c7b7": "5b",
     "d94dfe7580380127e47f3198a3b795401020ca1a13f5d0276599bf4a2a24eebb": "6",
-    "be1b4e61b6be2341563708c5ac1a04f3ef2e7d4add3cbad3d10431df7d2eaec5": "6b"
+    "be1b4e61b6be2341563708c5ac1a04f3ef2e7d4add3cbad3d10431df7d2eaec5": "6b",
+    "0f7591f4f0edcc649f5be82075ceb56db13dbccdddcf9bae44629f69c5ce877e": "6c"
   }
 }
