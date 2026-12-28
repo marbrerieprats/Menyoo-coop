@@ -1,6 +1,10 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 11 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 12 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 12
+- Rendu neuronal (DLSS 5) du lanceur : Menyoo cachait une réponse de
+  Windows. Le lanceur croyait ses fichiers illisibles et le coupait.
 
 NOUVEAU DANS LA VERSION 11
 - Partage de sauvegarde : il était coupé par erreur depuis la version 7.

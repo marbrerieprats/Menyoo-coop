@@ -1,11 +1,9 @@
 {
-  "version": "11",
-  "fichier": "versions/dxgi-11.dll",
-  "sha256": "4ed22c2e5919da2b1c48bc5752061637a336afc5c777a694de50051ad0a1f6c8",
+  "version": "12",
+  "fichier": "versions/dxgi-12.dll",
+  "sha256": "58bea080e56122c4697d614ababf4531787b1a971933dce125f6ac39267f8cd0",
   "nouveautes": [
-    "Le partage de sauvegarde marche enfin : il était coupé par erreur.",
-    "Un coup de poing n'est plus un coup de feu chez ton ami.",
-    "Le personnage de ton ami ne se met plus à couvert tout seul."
+    "Le rendu neuronal (DLSS 5) du lanceur n'est plus coupé par Menyoo."
   ],
   "pack": {
     "fichier": "pack/menyooStuff-1.zip",
@@ -33,6 +31,7 @@
     "d3b29e24ab2a1be106746301beb9bf98f3e940a8c74bad87b33fdc6d711604fc": "8",
     "079de2b998c664758cd47240b5c2a171ccb82c8ed1f998f2c2199f51df02d87d": "9",
     "b8c7d68a47691dd6ae45a959a65501db9c86eaeff5a9bae2fb5d8a702732ee7f": "10",
-    "4ed22c2e5919da2b1c48bc5752061637a336afc5c777a694de50051ad0a1f6c8": "11"
+    "4ed22c2e5919da2b1c48bc5752061637a336afc5c777a694de50051ad0a1f6c8": "11",
+    "58bea080e56122c4697d614ababf4531787b1a971933dce125f6ac39267f8cd0": "12"
   }
 }
