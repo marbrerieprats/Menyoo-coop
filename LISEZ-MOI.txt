@@ -1,6 +1,14 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 7 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 8 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 8
+- Photos des véhicules et des armes dans le menu (voir plus bas).
+- L'image du jeu se règle seulement dans le lanceur.
+  Menyoo n'y touche plus : images par seconde, vignettage, flou,
+  reflets, distance d'affichage, exposition, contraste, saturation.
+  Pour les retrouver : menyooStuff\menyooConfig.ini, partie [settings],
+  ligne « launcher_graphics = false ».
 
 NOUVEAU DANS LA VERSION 7
 - Jouer l'histoire de l'hôte : l'invité reçoit sa sauvegarde.
@@ -27,6 +35,16 @@ NOUVEAU DANS LA VERSION 6
 - À terre : 2 minutes au lieu de 30 secondes.
 - Vrai ralenti : quand l'un l'active, le temps ralentit pour les deux.
 - Une coupure d'une fraction de seconde ne te relève plus tout seul.
+
+LES PHOTOS
+L'outil les propose à l'installation et à la mise à jour (60 Mo).
+Elles viennent directement de la page de l'auteur de Menyoo.
+Le pack a été fait par NovoLokoLabs. Il n'est pas copié dans ce dépôt.
+Presque toutes les armes à feu ont leur photo, et 8 véhicules sur 10.
+Pas de photo : trains, remorques, outils, ballons, personnages.
+Les fiches sont en anglais.
+Si tu as dit non : supprime menyooStuff\sans-photos.txt, puis relance
+« Mise a jour.cmd ».
 
 JOUER L'HISTOIRE DE L'HÔTE
 1. L'hôte sauvegarde sa partie, puis héberge « Histoire Coop ».

@@ -18,4 +18,7 @@ Ce dépôt ne contient **ni le jeu, ni le lanceur**, ni aucun fichier du jeu.
 2. Double-clique sur `Mise a jour.cmd`, dans le dossier du lanceur.
 
 Tout le monde doit avoir la même version.
+
+L'outil propose aussi les photos des véhicules et des armes. Elles se téléchargent depuis [la page de l'auteur de Menyoo](https://github.com/joeplenty/menyoo-dx12/releases/tag/v3.3.3) (pack de NovoLokoLabs). Elles ne sont pas dans ce dépôt.
+
 Les détails sont dans `LISEZ-MOI.txt`.

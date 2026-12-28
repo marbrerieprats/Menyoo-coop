@@ -34,7 +34,8 @@ function Lire-Page($chemin) {
 # Télécharge un fichier et vérifie qu'il est exactement le bon.
 function Recevoir($chemin, $sha, $vers) {
     try {
-        Invoke-WebRequest -UseBasicParsing -TimeoutSec 300 -Uri "$adresse/$($chemin -replace ' ', '%20')" -OutFile $vers
+        $uri = if ($chemin -match '^https?://') { $chemin } else { "$adresse/$($chemin -replace ' ', '%20')" }
+        Invoke-WebRequest -UseBasicParsing -TimeoutSec 1200 -Uri $uri -OutFile $vers
     } catch {
         throw "Le téléchargement a échoué. Rien n'a été changé. Recommence dans quelques minutes."
     }
@@ -119,6 +120,58 @@ function Installer-Fichiers($dossier, $infos) {
     return $neuf
 }
 
+# Les photos des véhicules et des armes. Elles viennent directement de chez l'auteur de Menyoo.
+function Installer-Photos($dossier, $infos) {
+    $im = $infos.images
+    if (-not $im) { return }
+    $stuff = Join-Path $dossier 'menyooStuff'
+    $refus = Join-Path $stuff 'sans-photos.txt'
+    if ((Test-Path -LiteralPath (Join-Path $stuff $im.temoin)) -or (Test-Path -LiteralPath $refus)) { return }
+    $source = "$($im.url)"
+    $permis = $source.StartsWith('https://github.com/joeplenty/menyoo-dx12/releases/download/') -or ($env:MAJ_ESSAI -and $source.StartsWith($adresse))
+    if (-not $permis -or "$($im.sha256)" -notmatch '^[0-9a-f]{64}$') { return }
+    Write-Host ''
+    $r = Read-Host "  Ajouter les photos des véhicules et des armes ($($im.taille)) ? Entrée = oui, N = non"
+    if ("$r".Trim() -eq 'N') {
+        [IO.File]::WriteAllText($refus, "Supprime ce fichier pour que l'outil propose de nouveau les photos.`r`n")
+        return
+    }
+    $zip = Join-Path $dossier 'menyoo-photos.tmp'
+    try {
+        Dire 'Téléchargement des photos. Ça peut prendre quelques minutes...'
+        Recevoir $source $im.sha256 $zip
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $archive = [IO.Compression.ZipFile]::OpenRead($zip)
+        try {
+            $n = 0
+            # La liste en dernier : sans elle, l'outil sait qu'il faut recommencer.
+            foreach ($e in @($archive.Entries | Sort-Object { $_.FullName -like '*index.txt' })) {
+                if ($e.FullName -notmatch '^menyooStuff/Cards/([A-Za-z]+/)?[A-Za-z0-9_.-]+\.(png|txt|json)$' -or $e.FullName -match '\.\.') { continue }
+                $cible = Join-Path $dossier $e.FullName
+                [void](New-Item -ItemType Directory -Force -Path (Split-Path -Parent $cible))
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $cible, $true)
+                if ($e.FullName -like '*.png') { $n++ }
+            }
+        } finally { $archive.Dispose() }
+        Dire "C'est fait : $n photos ajoutées." 'Green'
+    } catch {
+        Dire "Les photos n'ont pas pu être ajoutées. Le mod marche quand même. Relance cet outil plus tard." 'Yellow'
+    } finally {
+        Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# L'outil se met à jour lui-même, à la fin.
+function Renouveler-Outil($infos) {
+    if ($installer -or "$($infos.outil.sha256)" -notmatch '^[0-9a-f]{64}$') { return }
+    if ((Split-Path -Leaf $env:MAJ_FICHIER) -ne 'Mise a jour.cmd' -or (Empreinte $env:MAJ_FICHIER) -eq $infos.outil.sha256) { return }
+    $neuf = "$env:MAJ_FICHIER.tmp"
+    try {
+        Recevoir $infos.outil.fichier $infos.outil.sha256 $neuf
+        Move-Item -LiteralPath $neuf -Destination $env:MAJ_FICHIER -Force
+    } catch { Remove-Item -LiteralPath $neuf -Force -ErrorAction SilentlyContinue }
+}
+
 function Trouver-Dossier {
     if ($installer) { return Choisir-Dossier }
     $ici = Split-Path -Parent $env:MAJ_FICHIER
@@ -185,9 +238,12 @@ try {
 
     if ($empreinte -eq $infos.sha256 -and $installer) {
         Dire "C'est fait : version $($infos.version) déjà en place." 'Green'
+        Installer-Photos $dossier $infos
         return
     }
     if ($empreinte -eq $infos.sha256) {
+        Installer-Photos $dossier $infos
+        Renouveler-Outil $infos
         Dire 'Tu as déjà la dernière version.' 'Green'
         if (Test-Path -LiteralPath $avant) {
             $choix = Read-Host "  Entrée pour finir, ou R pour remettre la version d'avant"
@@ -212,6 +268,8 @@ try {
 
     Dire "C'est fait : version $($infos.version) installée." 'Green'
     foreach ($n in @($infos.nouveautes)) { if ($n) { Dire "- $n" } }
+    Installer-Photos $dossier $infos
+    Renouveler-Outil $infos
     Write-Host ''
     if ($installer) {
         Dire "Lance le jeu, puis appuie sur F7 pour ouvrir le menu." 'Yellow'

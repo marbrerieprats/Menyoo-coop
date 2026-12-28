@@ -1,10 +1,11 @@
 {
-  "version": "7",
-  "fichier": "versions/dxgi-7.dll",
-  "sha256": "d4e7f77a21b44eaadc491579a6f39ff30e7d2f187753b6cd3728fc99cdfba0d6",
+  "version": "8",
+  "fichier": "versions/dxgi-8.dll",
+  "sha256": "d3b29e24ab2a1be106746301beb9bf98f3e940a8c74bad87b33fdc6d711604fc",
   "nouveautes": [
-    "Partie de l'hôte : l'invité la reçoit vraiment, et retrouve la sienne en partant.",
-    "Menu violet, façon Vice City, et nouveau titre."
+    "Photos des véhicules et des armes dans le menu.",
+    "Si on ne te propose pas les photos : reprends « Installer Menyoo by Atlas.cmd » sur la page.",
+    "L'image du jeu se règle seulement dans le lanceur."
   ],
   "pack": {
     "fichier": "pack/menyooStuff-1.zip",
@@ -12,7 +13,13 @@
   },
   "outil": {
     "fichier": "Mise a jour.cmd",
-    "sha256": "ffa19cad4d11d8e78c456bb0d5268ce64c4a451e45e63c839ad030f1c4942e41"
+    "sha256": "bd1556304d95ea779430482eb4281a30fc163fd77eaf13cdeb0d8e5cdcecdaf2"
+  },
+  "images": {
+    "url": "https://github.com/joeplenty/menyoo-dx12/releases/download/v3.3.3/Menyoo-DX12-InfoCards-Pack-v1.0.zip",
+    "sha256": "92d57feb28260ecff458e9d2b0b6ec0924df572c23567a4deb94e2802cfd613e",
+    "taille": "60 Mo",
+    "temoin": "Cards/vehicles/index.txt"
   },
   "connues": {
     "2ce2b878aba831ac0466706656defce119cbe8099dad0c461a1fc566d4f06926": "4",
@@ -22,6 +29,7 @@
     "d94dfe7580380127e47f3198a3b795401020ca1a13f5d0276599bf4a2a24eebb": "6",
     "be1b4e61b6be2341563708c5ac1a04f3ef2e7d4add3cbad3d10431df7d2eaec5": "6b",
     "0f7591f4f0edcc649f5be82075ceb56db13dbccdddcf9bae44629f69c5ce877e": "6c",
-    "d4e7f77a21b44eaadc491579a6f39ff30e7d2f187753b6cd3728fc99cdfba0d6": "7"
+    "d4e7f77a21b44eaadc491579a6f39ff30e7d2f187753b6cd3728fc99cdfba0d6": "7",
+    "d3b29e24ab2a1be106746301beb9bf98f3e940a8c74bad87b33fdc6d711604fc": "8"
   }
 }
