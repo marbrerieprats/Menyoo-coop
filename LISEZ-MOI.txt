@@ -1,6 +1,24 @@
-﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 17 (non officielle)
+﻿MENYOO 4.4.3 - COOP « CHACUN SA MISSION » - VERSION 18 (non officielle)
 
 Base : trustbendover/menyoo-dx12 v4.4.3 (licence MIT)
+
+NOUVEAU DANS LA VERSION 18
+- Paramètres > À propos > Essayer le menu tout seul : le mod essaie 25
+  fonctions l'une après l'autre dans ton jeu et vérifie que le jeu
+  obéit (étoiles, heure, météo, ralenti, voiture, réparation, garde du
+  corps...). À lancer seul, à pied, dehors, hors mission. Compte deux
+  minutes sans rien toucher. Il remet tout comme avant. Il ne touche ni
+  à l'argent, ni aux missions, ni aux tenues, ni à tes armes.
+  Le détail est dans menyooStuff\essai_du_menu.txt. Si le jeu se ferme
+  pendant l'essai, relance-le : la fonction en cause sera sautée.
+- Quand le mod se trompe dans son propre calcul, le jeu continue et le
+  menu aussi. C'est noté dans coop_mission.log (« MISTAKE »). Un
+  plantage à l'intérieur du jeu lui-même reste possible.
+- Armer les personnages : ces lignes ne faisaient rien, sans le dire,
+  tant que la liste des armes n'était pas lue. Le mod la lit et le dit.
+- Ralenti à deux : il se termine en même temps chez l'autre, même avec
+  une mauvaise connexion.
+Testé en simulation. Le vrai jeu doit encore le confirmer.
 
 NOUVEAU DANS LA VERSION 17
 - La voiture du partenaire a toutes ses pièces et ses couleurs. Avant,
